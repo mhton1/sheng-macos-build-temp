@@ -1,0 +1,19 @@
+# temporary seed export only; does not touch device
+name: Export cached Data seed only
+on:
+  workflow_dispatch:
+jobs:
+  export-seed:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: seed-cache
+          key: data-seed-v3-ae5ce162888ee3eb-macos-16k
+          lookup-only: false
+      - name: Upload cached seed
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-v1.0.0-data-seed
+          path: seed-cache
+          retention-days: 2
